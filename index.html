@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ebbad Bhatti: creative strategist and design engineer. Selected work in creative direction, product design and brand strategy.">
+<title>Ebbad Bhatti | Portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#111}a:hover{color:#555}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position: relative; width: 100%; height: 100vh; height: 100dvh; min-height: 520px; overflow: hidden; background: #fff; color: #111; font-family: Inter, sans-serif">
+  <div ref="{{ stageRef }}" onPointerDown="{{ down }}" style="position: absolute; inset: 0; touch-action: none; cursor: grab; user-select: none">
+    <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="12">
+      <button type="button" onClick="{{ t.open }}" onMouseEnter="{{ t.enter }}" onMouseLeave="{{ t.leave }}" onFocus="{{ t.enter }}" onBlur="{{ t.leave }}" aria-label="{{ t.label }}" tabindex="{{ t.tab }}" style="{{ t.style }}">
+        <span style="{{ t.art }}">
+          <sc-if value="{{ t.hasVideo }}" hint-placeholder-val="{{ false }}">
+            <video src="{{ t.video }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none"></video>
+          </sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  <header style="position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2000; border-radius: 26px; border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 10px 30px rgba(30,45,80,0.10), inset 0 1px 1px #fff; backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; padding: 4px 24px; background: rgba(255,255,255,0.6)">
+    <h1 style="margin: 0; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111">Ebbad Bhatti</h1>
+    <button type="button" onClick="{{ about }}" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer; text-align: center">About</button>
+    <button type="button" onClick="{{ contact }}" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer; text-align: right">Contact</button>
+  </header>
+  <footer style="position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; z-index: 2000; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none">
+    <sc-for list="{{ cats }}" as="cat" hint-placeholder-count="3">
+      <button type="button" onClick="{{ cat.pick }}" aria-label="{{ cat.full }}" aria-pressed="{{ cat.on }}" style="{{ cat.style }}">{{ cat.label }}</button>
+    </sc-for>
+  </footer>
+
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Contact" onKeyDown="{{ key }}" style="position: absolute; inset: 0; z-index: 3000; background: #fff; overflow-y: auto; padding: 24px; box-sizing: border-box">
+      <button type="button" ref="{{ closeRef }}" onClick="{{ close }}" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer">Close →</button>
+      <div style="max-width: 1200px; margin: 0 auto; padding: 48px 0 96px; display: flex; flex-direction: column; gap: 40px">
+        <h2 style="margin: 0; max-width: 16ch; font: 500 clamp(34px, 7vw, 88px) / 1.05 'Space Grotesk', Inter, sans-serif; letter-spacing: -0.03em; color: #111">Let’s make something.</h2>
+        <p style="margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.7; color: #222">Branding, creative direction, websites or a full product. Tell me what you’re building and I’ll reply personally.</p>
+        <a href="mailto:ebbad@thefluidstudios.com" style="align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; font: 500 clamp(20px, 4.2vw, 44px) / 1.2 'Space Grotesk', Inter, sans-serif; letter-spacing: -0.02em; color: #111; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px">ebbad@thefluidstudios.com</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px"><a href="https://www.linkedin.com/in/ebbad-bhatti" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; color: #111">LinkedIn ↗</a></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="About" onKeyDown="{{ key }}" style="position: absolute; inset: 0; z-index: 3000; background: #fff; overflow-y: auto; padding: 24px; box-sizing: border-box">
+      <button type="button" ref="{{ closeRef }}" onClick="{{ close }}" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer">Close →</button>
+      <div style="max-width: 1200px; margin: 0 auto; padding: 24px 0 96px; display: flex; flex-direction: column; gap: 96px">
+        <section style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
+          <img src="assets/6a5b854377535bcd6dd99d687cc705a0.jpg" alt="Portrait of Ebbad Bhatti" style="flex: 1 1 320px; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #eee">
+          <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
+            <div style="font: 500 16px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #444">Ebbad Bhatti</div>
+            <h2 style="margin: 0; font: 500 clamp(26px, 3.2vw, 42px) / 1.12 'Space Grotesk', Inter, sans-serif; letter-spacing: -0.02em; color: #111">Creative Strategist &amp; Design Engineer</h2>
+            <p style="margin: 12px 0 0; max-width: 52ch; font-size: 17px; line-height: 1.7; color: #222">Ebbad is a creative strategist who is also a design engineer, building products from first idea to launch. He is an educator in design and AI too, running workshops that teach designers and architects how to work with new technology. He also helps companies create design and AI workflow systems that streamline their design work.</p>
+            <p style="margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.7; color: #222">He has helped brands in healthcare, freight, food and beverage, and tech find their voice, their look and their customers. He creates the branding, design direction and design strategy, then carries it through end to end, from art direction and social media to brand identities, websites and full products. Recent work includes Prism, an AI upskilling startup, and Dallas AI, where he leads the creative side.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; font-size: 15px"><a href="mailto:ebbad@thefluidstudios.com">ebbad@thefluidstudios.com</a><a href="https://www.linkedin.com/in/ebbad-bhatti" target="_blank" rel="noopener">LinkedIn</a></div>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column">
+          <h3 style="margin: 0 0 16px; font: 500 14px Inter, sans-serif; color: #111">Experience</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Fluid Studios</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>Founder &amp; CEO</span><span style="color: #666">2023 – Present</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Branding, design direction and design strategy for healthcare, freight, food and beverage, and tech businesses, carried end to end through to websites and products.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Prism</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>Product Researcher &amp; Designer, now Design Consultant</span><span style="color: #666">2024 – Present</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Designed the product and its design system from the ground up and shipped the MVP.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Dallas AI</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>Creative Manager</span><span style="color: #666">2022 – Present</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Lead the creative and design work behind its workshops, pitch decks and investor materials.</p></div>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column">
+          <h3 style="margin: 0 0 16px; font: 500 14px Inter, sans-serif; color: #111">Recognition</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">2025</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>Aga Khan Award for Architecture</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Documentary contributor, “A Second Chance | Vision Pakistan”.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">2023</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>National Architectural Photography Award</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">2nd place, Institute of Architects Pakistan.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">2026</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>AI Fundamentals with Claude</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Anthropic / Advancing Women in Tech.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">2025</div>
+            <div style="flex: 1 1 340px; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 16px; color: #111"><span>Applied AI Program</span></div><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Dallas AI Summer Program.</p></div>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column">
+          <h3 style="margin: 0 0 16px; font: 500 14px Inter, sans-serif; color: #111">Skills</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Strategy</div>
+            <div style="flex: 1 1 340px; min-width: 0"><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Art direction, creative strategy, brand strategy, social media strategy, design consulting.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Design &amp; build</div>
+            <div style="flex: 1 1 340px; min-width: 0"><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Product design, UX/UI, prototyping, websites, prompt engineering, LLM workflow design.</p></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #e8e8e8">
+            <div style="flex: 0 0 220px; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #666; line-height: 1.5; padding-top: 3px">Tools</div>
+            <div style="flex: 1 1 340px; min-width: 0"><p style="margin: 6px 0 0; max-width: 64ch; font-size: 15px; line-height: 1.65; color: #333">Figma, Canva, Adobe Creative Suite, Webflow, WordPress, Claude, Claude Code, Notion, GitHub, Google Analytics, Meta Ads Manager.</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="Project" onKeyDown="{{ keyProject }}" style="position: absolute; inset: 0; z-index: 3000; overflow: hidden">
+    <sc-if value="{{ showMobileClose }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ closeProject }}" style="{{ mobileCloseStyle }}">Close</button>
+    </sc-if>
+    <div style="{{ pageStyle }}">
+      <div style="{{ leftStyle }}">
+        <sc-for list="{{ shots }}" as="shot" hint-placeholder-count="3">
+          <div ref="{{ shot.ref }}" style="{{ shot.style }}">
+            <sc-if value="{{ shot.hasVideo }}" hint-placeholder-val="{{ false }}">
+              <video ref="{{ shot.vref }}" src="{{ shot.video }}" controls="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit"></video>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="{{ rightStyle }}">
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 32px">
+          <h2 style="margin: 0; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111">{{ title }}</h2>
+          <p style="margin: 40px 0 0; max-width: 44ch; font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; line-height: 1.7">{{ desc }}</p>
+          <sc-if value="{{ link }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ link }}" target="_blank" rel="noopener" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; display: inline-flex; align-items: center">Watch the full video on YouTube →</a>
+          </sc-if>
+          <button type="button" ref="{{ closeRef }}" onClick="{{ closeProject }}" style="font: 500 11px Inter, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #111; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer; text-align: left">Close →</button>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 24px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="6">
+              <button type="button" onClick="{{ th.pick }}" aria-label="{{ th.label }}" style="{{ th.style }}"></button>
+            </sc-for>
+          </div>
+          <div aria-hidden="true" style="font-size: 40px">{{ number }}</div>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ hasFly }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="{{ flyStyle }}"></div>
+    </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"idleSpin":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":800}}'>
+const TONES = ['#d9d9d9','#c9d3df','#e3d5c6','#cbdacf','#d8cddf','#e6dcbf','#bfc3c8'];
+const BASE = [
+  { name: 'RAKA Studio', lead: true, url: 'assets/a4dc7c7b296ff88dd87c6d5db7415e2e.jpg', ratio: '880 / 1100', r: 0.8 },
+  { name: 'Prism', lead: true, url: 'assets/fe183d84f5c6990d821eb57a47b257d2.jpg', ratio: '1 / 1', r: 1 },
+  { name: 'Inskin Clinics', lead: true, desc: 'Inskin Clinics is based in London, UK. We built its website and led the direction and editing of its social media reels.', url: 'assets/dac66d07901051a330ee4a17ac6d4e01.jpg', ratio: '880 / 1100', r: 0.8 },
+  { name: 'The Health Clinic Stockholm', desc: 'The Health Clinic Stockholm is a private health clinic in Stockholm, Sweden. We built its website and managed its Instagram.', url: 'assets/18a19f2d90afbed5800ff451124308d0.jpg', ratio: '1100 / 619', r: 1.777 },
+  { name: 'Great Logistics', desc: 'Great Logistics is an international shipping company based in Cleveland, Ohio, USA. We revamped its website and rebuilt its entire brand identity.', url: 'assets/1024ee15c1910ab84eceef4edaf102f9.jpg', ratio: '1 / 1', r: 1 },
+  { name: 'Fresh Face Texas', desc: 'Fresh Face Texas is a Texas healthcare practice. We built its entire website.', url: 'assets/36fb2c44c3b4f7d8b656903ba906bde7.jpg', ratio: '825 / 1100', r: 0.75 },
+  { name: 'Ribbon Chandelier', url: 'assets/c497b54f8b43fd6e9841d87bbd927ac5.jpg', ratio: '1 / 1', r: 1 },
+  { name: 'Tree Floor Lamp', url: 'assets/300333e5895964a381839e58d5ded547.jpg', ratio: '1 / 1', r: 1 },
+  { name: 'Ceiling Installation', url: 'assets/a7f3ae85b397e23de71f5ad22bb41958.jpg', ratio: '733 / 1100', r: 0.666 },
+  { name: 'Wall Console', url: 'assets/ce8beb62c3a3ba444c2ae30d02861b59.jpg', ratio: '736 / 970', r: 0.759 }
+];
+const VIDS = [
+  { name: 'Baked Coming Soon', video: 'assets/bb2da7ea549453d8f021cc47b0011673.mp4', url: 'assets/1e0338595d513f9e4e7ac72874d3ef86.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Blank 3', video: 'assets/580b4c96fa4b5d7707a6ae75ceee3903.mp4', url: 'assets/1ed6bc2ae73c27d8910a2ed4f8092cc3.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Ribbon Light', video: 'assets/048dbb0f8e6ce2813ee714dede8b491e.mp4', url: 'assets/05bae6f95287d837c5649a858fccdf93.jpg', ratio: '490 / 960', r: 0.51 },
+  { name: 'Scrum 1', video: 'assets/c3cbfdd735d7deda3bd65536666722f8.mp4', url: 'assets/eec95a7f6f15346dae5c7f2da3c83aca.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Scrum 7', video: 'assets/993058987fd146655ef3edeeef1c3418.mp4', url: 'assets/2fc7df622c2c25bc41d213f29bcdf8ca.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Scrum 10', video: 'assets/c22804b0fd3e333c9c878d2b421ecb6d.mp4', url: 'assets/b55a46838409baae13d6fff2c64adb29.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'App Mockup', video: 'assets/88c72c572de5bbe04839f4763d0df98a.mp4', url: 'assets/4188166ec074d19a93f3e7904e9b9f0b.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Ribbon Detail 1', video: 'assets/d4d52b1f13def172ae3147a5030b4480.mp4', url: 'assets/435b454c3fc8ee1a4b1601866f1f7d05.jpg', ratio: '486 / 960', r: 0.50625 },
+  { name: 'Ribbon Detail 2', video: 'assets/b7f2af44504a79df99d81e72c16d54c3.mp4', url: 'assets/7335366199ce08e80ff377ad197f1476.jpg', ratio: '486 / 960', r: 0.50625 }
+];
+const AFTER = { 0: 6, 1: 0, 2: 7, 3: 1, 4: 8, 5: 2, 6: 3, 8: 4, 9: 5 };
+const IMGS = [];
+BASE.forEach((b, i) => { IMGS.push(b); if (AFTER[i] !== undefined) IMGS.push(VIDS[AFTER[i]]); });
+IMGS.splice(IMGS.findIndex((m) => m.name === 'Baked Coming Soon'), 1); // removed from the portfolio
+const RAKA = ['RAKA Studio', 'Ribbon Chandelier', 'Tree Floor Lamp', 'Ceiling Installation', 'Wall Console', 'Ribbon Light', 'Ribbon Detail 1', 'Ribbon Detail 2'];
+const REELS = ['Blank 3', 'Scrum 1', 'Scrum 7', 'Scrum 10'];
+const DALLAS = [
+  { name: 'Dallas AI Brand Identity', url: 'assets/b6ec2ef00dbaff06adf654ecb87bbc5e.png', ratio: '935 / 856', r: 1.0923 },
+  { name: 'Dallas AI Stage', url: 'assets/257ae549693c98d3dfcd99a0b93ad221.png', ratio: '498 / 713', r: 0.6985 },
+  { name: 'Dallas AI App Icon', url: 'assets/ff9c6de7af8c896da7388e6e63b987a0.png', ratio: '492 / 617', r: 0.7974 },
+  { name: 'Dallas AI Event Poster', url: 'assets/49493a0e9bb5d1ad410d3141bd55b230.png', ratio: '472 / 585', r: 0.8068 }
+];
+[3, 8, 13, 17].forEach((pos, k) => { IMGS.splice(pos + k, 0, DALLAS[k]); });
+IMGS.splice(11, 0, { name: 'Vision Pakistan Architectural Documentary', video: 'assets/bede7d7b04ce7287bc886a14847d99b8.mp4', url: 'assets/16f233d973e5715506c4e5d0cd8a114e.jpg', ratio: '1280 / 618', r: 2.071, desc: 'Documentary shot for the Vision Pakistan architectural documentary. Vision Pakistan, the Islamabad skills institute, won the 2025 Aga Khan Award for Architecture, one of the largest prizes in architecture.', link: 'https://www.youtube.com/watch?v=LM4XEH71a_A&t=166s' });
+const INSKIN_DESC = 'Inskin Clinics is based in London, UK. We built its website and led the direction and editing of its social media reels.';
+const INSKIN_VIDS = [
+  { name: 'Inskin Reel', video: 'assets/133af04bb434d7e59d98e87f7cf22a20.mp4', url: 'assets/0ad052fdb9685cc1207611b8cfe0bb0a.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Inskin Wrinkles Reel', video: 'assets/fdb1329ed4da732ec61b44e21ffe5201.mp4', url: 'assets/cd4ddfd8c44eb54fbe710b852d2420f5.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Inskin Process Reel', video: 'assets/04101df95638604bde515d1deed2f955.mp4', url: 'assets/becc5a42408f37b324df2ab113da746c.jpg', ratio: '540 / 960', r: 0.5625 },
+  { name: 'Inskin Models Required', video: 'assets/0f7176401ef3fe857e266ff172a63bec.mp4', url: 'assets/20655f1749c4dfaca31cb275a3bf008a.jpg', ratio: '540 / 960', r: 0.5625 }
+];
+[5, 10, 15, 20].forEach((pos, k) => { INSKIN_VIDS[k].desc = INSKIN_DESC; IMGS.splice(pos + k, 0, INSKIN_VIDS[k]); });
+const GLD = 'Great Logistics is an international shipping company based in Cleveland, Ohio, USA. We revamped its website and rebuilt its entire brand identity.';
+const GL_ITEMS = [
+  { name: 'Great Logistics Website', lead: true, url: 'assets/c9a84222e7d434f4620908e48ce187f0.jpg', ratio: '1122 / 1402', r: 0.8003, desc: GLD },
+  { name: 'Great Logistics Air Freight Website', url: 'assets/de09e64452c66c3344ae7dd1605ee988.jpg', ratio: '1122 / 1402', r: 0.8003, desc: GLD }
+];
+[8, 19].forEach((pos, k) => { IMGS.splice(pos + k, 0, GL_ITEMS[k]); });
+IMGS.push({ name: 'Great Logistics Brand Tone', url: 'assets/f0740d3986cde49d61f839c1ac16fdc7.jpg', ratio: '993 / 560', r: 1.773, hidden: true, desc: GLD });
+IMGS.push({ name: 'Great Logistics Presentation and Billboard', url: 'assets/4aba376680c4fff5bef544180ab161a6.jpg', ratio: '997 / 562', r: 1.774, hidden: true, desc: GLD });
+IMGS.push({ name: 'Great Logistics Advertisement Design', url: 'assets/c562f0bf6ba0208c307d8204750a69ca.jpg', ratio: '997 / 558', r: 1.787, hidden: true, desc: GLD });
+const THCD = 'The Health Clinic Stockholm is a private health clinic in Stockholm, Sweden. We built its website and managed its Instagram.';
+const THC_GLOBE = [
+  { name: 'The Health Clinic Instagram 1', url: 'assets/2f25995e4ae48b1eeab9f2f9f99ae005.jpg', ratio: '592 / 746', r: 0.7936, desc: THCD },
+  { name: 'The Health Clinic Instagram 2', url: 'assets/d51dfa93c8da34f5c6d50251295f5a1f.jpg', ratio: '592 / 747', r: 0.7925, desc: THCD }
+];
+[3, 14].forEach((pos, k) => { IMGS.splice(pos + k, 0, THC_GLOBE[k]); });
+// more Instagram posts: only under the Brand Strategy filter, and inside the project
+IMGS.push({ name: 'The Health Clinic Instagram 3', url: 'assets/8d31eedc12e6326807269927e75f542f.jpg', ratio: '418 / 747', r: 0.5596, hidden: true, only: 'brand', desc: THCD });
+IMGS.push({ name: 'The Health Clinic Instagram 4', url: 'assets/36cc40db146c7e720129ab1ba470e398.jpg', ratio: '598 / 747', r: 0.8005, hidden: true, only: 'brand', desc: THCD });
+// brand kit: only inside the project page
+[['Website', '8decb0282eacd3f24cc4b6154e439590', '1253 / 696', 1.8], ['Newsletter', '85c90d446eaa8291c5a32ad7ef714a4c', '1252 / 697', 1.796], ['Business Card', '20f04fa22809443efe4616695213bf3a', '1251 / 692', 1.808], ['Outdoor', '95e10c01839a71ea9e3f55a36f476c14', '1252 / 697', 1.796], ['Posters', '4b1cc2b375ada9ad800934e2904eafd1', '1253 / 697', 1.798], ['Signage', 'fc9294dd4e27ff5df47e09c585155de8', '1248 / 695', 1.796]].forEach((k) => IMGS.push({ name: 'The Health Clinic ' + k[0], url: 'assets/' + k[1] + '.jpg', ratio: k[2], r: k[3], hidden: true, desc: THCD }));
+// brand-kit pages: shown only inside the Dallas AI project, never on the globe
+IMGS.push({ name: 'Dallas AI Logo Names', url: 'assets/81c27d96359c169cd6a08b41763fcb97.png', ratio: '997 / 563', r: 1.771, hidden: true });
+IMGS.push({ name: 'Dallas AI Logo Rules', url: 'assets/a86b29c0cfbcf9f4bf188d6928ac0d95.png', ratio: '1000 / 560', r: 1.786, hidden: true });
+IMGS.push({ only: 'product', kit: true, name: 'Prism Radius and Shadow', url: 'assets/7cd8381719e8eb72a04c47e8618f84d4.png', ratio: '996 / 561', r: 1.775, hidden: true });
+IMGS.push({ only: 'product', kit: true, name: 'Prism Motion', url: 'assets/1fe9ff558fad3385a81df00e6a0b4fac.png', ratio: '997 / 561', r: 1.777, hidden: true });
+IMGS.push({ only: 'product', kit: true, name: 'Prism Input', url: 'assets/5d7306c97310a95ee917939234411681.png', ratio: '996 / 562', r: 1.772, hidden: true });
+IMGS.push({ only: 'product', kit: true, name: 'Prism Navigation', url: 'assets/7e354cf2cd89338ed7aef445bf106038.png', ratio: '997 / 557', r: 1.79, hidden: true });
+IMGS.push({ name: 'Dallas AI Colour Chart', url: 'assets/cee832d733a1d648f1666dd576817773.png', ratio: '997 / 560', r: 1.78, hidden: true });
+const CATS = { 'The Health Clinic Website': 'brand', 'The Health Clinic Newsletter': 'brand', 'The Health Clinic Business Card': 'brand', 'The Health Clinic Outdoor': 'brand', 'The Health Clinic Posters': 'brand', 'The Health Clinic Signage': 'brand', 'The Health Clinic Instagram 1': 'brand', 'The Health Clinic Instagram 2': 'brand', 'The Health Clinic Instagram 3': 'brand', 'The Health Clinic Instagram 4': 'brand', 'Great Logistics Website': 'brand', 'Great Logistics Air Freight Website': 'brand', 'Great Logistics Brand Tone': 'brand', 'Great Logistics Presentation and Billboard': 'brand', 'Great Logistics Advertisement Design': 'brand', 'Prism Radius and Shadow': 'product', 'Prism Motion': 'product', 'Prism Input': 'product', 'Prism Navigation': 'product', 'Inskin Reel': 'creative', 'Inskin Wrinkles Reel': 'creative', 'Inskin Process Reel': 'creative', 'Inskin Models Required': 'creative', 'Vision Pakistan Architectural Documentary': 'creative', 'RAKA Studio': 'brand', 'Prism': 'product', 'Inskin Clinics': 'brand', 'Fresh Face Texas': 'brand', 'The Health Clinic Stockholm': 'brand', 'Great Logistics': 'brand', 'Baked Coming Soon': 'creative', 'Scrum 1': 'creative', 'Scrum 7': 'creative', 'Scrum 10': 'creative', 'Ribbon Chandelier': 'creative', 'Tree Floor Lamp': 'creative', 'Ceiling Installation': 'creative', 'Wall Console': 'creative', 'Blank 3': 'creative', 'Ribbon Light': 'creative', 'App Mockup': 'product', 'Ribbon Detail 1': 'creative', 'Ribbon Detail 2': 'creative' };
+// small silent previews for the globe tiles; project pages still play the full videos
+const PREV = { '580b4c96fa4b5d7707a6ae75ceee3903': '9da83105d3ad11012ea4b1d9aa98d81e', '048dbb0f8e6ce2813ee714dede8b491e': '92b35436bf4d4b04ff7093df4eab41a5', 'c3cbfdd735d7deda3bd65536666722f8': '53766d60d6387a6b534d197082cbb60c', '993058987fd146655ef3edeeef1c3418': '080760e0c5f8946c789d91a067b55fcb', 'c22804b0fd3e333c9c878d2b421ecb6d': '4a156911d7da4e62854f7fb9d335dbd4', '88c72c572de5bbe04839f4763d0df98a': 'ddae3b844c5b1a0f6190e9318b978239', 'd4d52b1f13def172ae3147a5030b4480': '9b4599225d75700269178719db977303', 'b7f2af44504a79df99d81e72c16d54c3': '817039c3793dbced7210c3fb14d3ac28', '133af04bb434d7e59d98e87f7cf22a20': '13c52bc03911eb5b3e67be748e942938', 'fdb1329ed4da732ec61b44e21ffe5201': '7fa1a444f7876eb40f263bfcd54514fd', '04101df95638604bde515d1deed2f955': '09ede3bd3d31f4fa9c9850a87a8c2851', '0f7176401ef3fe857e266ff172a63bec': 'bc8fb88e655f40c69c2fa50d622462fe', 'bede7d7b04ce7287bc886a14847d99b8': '51b63647c0c1daf9c7e5a814012a837d' };
+// brand kit screenshots: tiles only under the Brand Strategy filter (never on the home globe)
+IMGS.forEach((i) => { if (i.hidden && !i.only && /^(Dallas AI (Logo|Colour)|The Health Clinic (Website|Newsletter|Business|Outdoor|Posters|Signage)|Great Logistics (Brand|Presentation|Advertisement))/.test(i.name)) { i.only = 'brand'; i.kit = true; } });
+IMGS.forEach((i) => { const id = i.video && i.video.split('/').pop().replace(/\.mp4$/, ''); if (id && PREV[id]) i.prev = 'assets/' + PREV[id] + '.mp4'; });
+IMGS.forEach((i) => { i.group = i.name.indexOf('Dallas AI') === 0 ? 'dallas' : (RAKA.indexOf(i.name) >= 0 ? 'raka' : (REELS.indexOf(i.name) >= 0 ? 'reels' : (/^The Health Clinic/.test(i.name) ? 'thc' : /^Great Logistics/.test(i.name) ? 'gl' : /^Inskin/.test(i.name) ? 'inskin' : (/^(Prism|App Mockup)/.test(i.name) ? 'prism' : i.name)))); i.gtitle = i.group === 'dallas' ? 'Dallas AI Brand Redesign' : (i.group === 'raka' ? 'RAKA Studio' : (i.group === 'reels' ? 'Coffee & Bakery Reels' : (i.group === 'prism' ? 'Prism' : (i.group === 'inskin' ? 'Inskin Clinics' : (i.group === 'gl' ? 'Great Logistics' : (i.group === 'thc' ? 'The Health Clinic Stockholm' : i.name)))))); i.desc = i.desc ? i.desc : i.group === 'raka' ? 'RAKA Studio is an artistic furniture design studio with roots in Pakistan and Dubai. This project brings together its website and a selection of its furniture and lighting pieces, shown in stills and in motion.' : i.group === 'dallas' ? 'Dallas AI is the largest nonprofit AI forum in Texas, run by MIT alumni. As the community grew fast, it needed a public standing to match. We gave it a foundation: a brand identity and a clear set of rules for logo, colour and use, so it can keep growing with one consistent face.' : i.group === 'prism' ? 'Prism is an AI upskilling startup. We designed the product and its design system from the ground up and shipped the MVP, backed by a brand kit built to keep every screen consistent.' : '[PROJECT DESCRIPTION: THE BRIEF, WHAT YOU DID AND HOW IT TURNED OUT]'; i.cats = i.name.indexOf('Dallas AI') === 0 ? ['brand'] : [CATS[i.name]]; });
+const CATNAMES = { creative: 'Creative Direction', product: 'Product Design', brand: 'Brand Strategy' };
+const bg = (p) => "center / cover no-repeat url('" + IMGS[p].url + "')";
+// [width, height] as shares of one grid cell: rectangles and squares only
+const SHAPES = [[.72,.9],[.86,.58],[.8,.714],[.7,.84],[.84,.75],[.88,.54]];
+const PROJECTS = IMGS.length;
+const wrap = (v, size) => ((v + size / 2) % size + size) % size - size / 2;
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; this.drag = null; this.moved = false;
+    this.shuffleUntil = 0; this.tileRect = null; this.tileProject = null;
+    this.state = { w: 1280, h: 800, open: null, about: false, frame: 0, filter: null, hover: null, phase: 'closed', pageOn: false, fly: null };
+    this.rootRef = (el) => { this.root = el; };
+    this.shotRef = (el) => { this.shotEl = el; };
+    this.stageRef = (el) => {
+      if (this.stage) this.stage.removeEventListener('wheel', this.wheel);
+      this.stage = el;
+      if (el) el.addEventListener('wheel', this.wheel, { passive: false });
+    };
+    this.vidRef = (el) => {
+      if (!el || el._obs || typeof IntersectionObserver === 'undefined') return;
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+          v.muted = false;
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); });
+        } else v.pause();
+      }), { threshold: [0, 0.6, 1] });
+      io.observe(el); el._obs = io;
+    };
+    this.closeRef = (el) => { if (el && !this.focused) { this.focused = true; el.focus({ preventScroll: true }); } };
+  }
+  wheel = (e) => {
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 16 : 1, clamp = (v) => Math.max(-70, Math.min(70, v));
+    this.vx = clamp(this.vx - e.deltaX * unit * 0.07);
+    this.vy = clamp(this.vy - e.deltaY * unit * 0.07);
+  };
+  down = (e) => { this.drag = { x: e.clientX, y: e.clientY, dist: 0 }; this.moved = false; this.vx = 0; this.vy = 0; this.sweep = null; };
+  move = (e) => {
+    const d = this.drag; if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.x = e.clientX; d.y = e.clientY; d.dist += Math.abs(dx) + Math.abs(dy);
+    if (d.dist > 6) this.moved = true;
+    this.x += dx; this.y += dy; this.vx = dx; this.vy = dy;
+  };
+  up = () => { this.drag = null; };
+  componentDidMount() {
+    window.addEventListener('pointermove', this.move);
+    window.addEventListener('pointerup', this.up);
+    window.addEventListener('pointercancel', this.up);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = () => {
+      if (this.stage) {
+        const w = this.stage.clientWidth, h = this.stage.clientHeight;
+        if (w && (w !== this.state.w || h !== this.state.h)) this.setState({ w, h });
+      }
+      if (this.state.open === null && !this.state.about) {
+        const idle = (this.props.idleSpin ?? true) && !calm && !this.drag ? 0.25 : 0;
+        if (this.sweep) {
+          const sw = this.sweep, t = Math.min(1, (Date.now() - sw.t0) / sw.dur), e = 1 - Math.pow(1 - t, 4);
+          this.x = sw.x0 + sw.dx * e; this.y = sw.y0 + sw.dy * e; this.vx = 0; this.vy = 0;
+          if (t >= 1) this.sweep = null;
+        } else if (!this.drag) {
+          this.x += this.vx + idle; this.y += this.vy + idle * 0.4;
+          this.vx *= 0.945; this.vy *= 0.945;
+        }
+        if (this.drag || idle || Date.now() < this.shuffleUntil + 100 || Math.abs(this.vx) + Math.abs(this.vy) > 0.05) this.setState((s) => ({ frame: s.frame + 1 }));
+      }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('pointermove', this.move);
+    window.removeEventListener('pointerup', this.up);
+    window.removeEventListener('pointercancel', this.up);
+  }
+  relRect(el) {
+    const rr = this.root.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { left: r.left - rr.left, top: r.top - rr.top, width: r.width, height: r.height };
+  }
+  openProject = (p, el) => {
+    if (this.state.phase !== 'closed') return;
+    this.focused = false;
+    const from = el && this.root ? this.relRect(el) : null;
+    this.tileRect = from; this.tileProject = p;
+    this.setState({ open: p, phase: from ? 'opening' : 'open', pageOn: !from, hover: null, fly: from ? { base: from, small: from, scaled: false, anim: false } : null });
+    if (!from) return;
+    setTimeout(() => {
+      const to = this.shotEl ? this.relRect(this.shotEl) : null;
+      if (!to) { this.setState({ phase: 'open', pageOn: true, fly: null }); return; }
+      this.setState({ fly: { base: to, small: from, scaled: true, anim: false } });
+      setTimeout(() => {
+        this.setState({ pageOn: true, fly: { base: to, small: from, scaled: false, anim: true } });
+        setTimeout(() => this.setState({ phase: 'open', fly: null }), 760);
+      }, 50);
+    }, 60);
+  };
+  closeProject = () => {
+    if (this.state.phase !== 'open') return;
+    const from = this.shotEl ? this.relRect(this.shotEl) : null;
+    const to = this.tileRect && this.tileProject === this.state.open ? this.tileRect : null;
+    if (!from || !to) {
+      this.setState({ phase: 'closing', pageOn: false, fly: null });
+      setTimeout(() => this.setState({ open: null, phase: 'closed' }), 500);
+      return;
+    }
+    this.setState({ phase: 'closing', pageOn: false, fly: { base: from, small: to, scaled: false, anim: false } });
+    setTimeout(() => this.setState({ fly: { base: from, small: to, scaled: true, anim: true } }), 60);
+    setTimeout(() => this.setState({ open: null, phase: 'closed', fly: null }), 830);
+  };
+  catStyle = (on, mobile) => ({
+    font: '500 11px Inter, sans-serif', letterSpacing: '0.04em', textTransform: 'uppercase',
+    color: on ? '#111' : '#444', minHeight: '44px', padding: mobile ? '0 14px' : '0 22px', borderRadius: '999px', cursor: 'pointer',
+    pointerEvents: 'auto', border: '1px solid rgba(255,255,255,0.95)',
+    background: on ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(244,247,252,0.72))' : 'rgba(255,255,255,0.5)',
+    backdropFilter: 'blur(18px) saturate(1.8)', WebkitBackdropFilter: 'blur(18px) saturate(1.8)',
+    boxShadow: on ? '0 10px 28px rgba(30,45,80,0.16), inset 0 1.5px 1px #fff, inset 0 -7px 12px rgba(255,255,255,0.85), inset 0 -2px 6px rgba(120,140,180,0.2)' : '0 4px 16px rgba(30,45,80,0.07), inset 0 1px 1px #fff',
+    transform: on ? 'scale(1.07)' : 'scale(1)', transition: 'transform 450ms cubic-bezier(.3,1.5,.5,1), box-shadow 350ms ease, background 350ms ease'
+  });
+  setFilter = (k) => {
+    if (this.state.open !== null || this.state.about) return;
+    const next = k === 'all' ? null : k;
+    if (next === this.state.filter) return;
+    this.shuffleUntil = Date.now() + 1500;
+    this.vx = 0; this.vy = 0;
+    this.sweep = { t0: Date.now(), dur: 1500, x0: this.x, y0: this.y, dx: -3600, dy: 420 };
+    setTimeout(() => this.setState({ filter: next }), 320);
+  };
+  renderVals() {
+    const { w, h, open, about, filter, phase, pageOn, fly } = this.state;
+    const mobile = w < 640;
+    const shuffling = false, spin = 0;
+    const pool = [];
+    IMGS.forEach((m, i) => { if ((!m.hidden || (filter && m.only === filter)) && (!filter || m.cats.indexOf(filter) >= 0)) pool.push(i); });
+    const cw = mobile ? Math.max(220, Math.min(340, w * 0.72)) : Math.max(260, Math.min(480, w / 3.1)), ch = cw * 1.32;
+    const R = Math.max(w, h) * 0.82, LIMIT = 1.2;
+    const cols = Math.ceil(2 * LIMIT * R / cw) + 1, rows = Math.ceil(2 * LIMIT * R / ch) + 1;
+    const tiles = [], seen = {};
+    // off-screen cells keep their slot (hidden), so every cell keeps the same element and its video is never swapped or restarted
+    const HIDDEN = { enter: () => {}, leave: () => {}, open: () => {}, label: '', tab: -1, style: { display: 'none' }, hasVideo: false, video: '', art: { display: 'none' } };
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const px = wrap(c * cw + this.x, cols * cw), py = wrap(r * ch + this.y, rows * ch);
+        const d = Math.hypot(px, py), a = d / R;
+        if (a > LIMIT) { tiles.push(HIDDEN); continue; }
+        const pp = shuffling ? (c * 7 + r * 13 + spin * 5 + c * r) % PROJECTS : pool[(c + r * 2) % pool.length], ar = IMGS[pp].r;
+        const sc = Math.max(0.3, Math.min(a > 0.001 ? Math.sin(a) / a : 1, Math.cos(a)));
+        const fit = Math.min(cw * 0.84 * (ar > 1.5 && !IMGS[pp].kit ? 1.28 : 1), ch * 0.84 * ar), fw = fit, fh = fit / ar;
+        const phi = Math.atan2(py, px), z = R * (Math.cos(a) - 1);
+        const k = 4200 / (4200 - z), flat = R * Math.sin(a) * k;
+        if (Math.abs(Math.cos(phi) * flat) > w / 2 + fw || Math.abs(Math.sin(phi) * flat) > h / 2 + fh) { tiles.push(HIDDEN); continue; }
+        const p = pp;
+        const first = !seen[p] && a < 0.9; if (first) seen[p] = true;
+        const key = c + '-' + r, hovered = !mobile && this.state.hover === key, dim = !mobile && this.state.hover !== null && !hovered;
+        tiles.push({
+          enter: () => { if (!mobile && this.state.hover !== key) this.setState({ hover: key }); },
+          leave: () => { if (this.state.hover === key) this.setState({ hover: null }); },
+          showTag: hovered, tag: IMGS[p].name,
+          tagStyle: { position: 'absolute', left: '12px', bottom: '12px', zIndex: 3, padding: '7px 12px', borderRadius: '999px', background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', boxShadow: '0 2px 10px rgba(30,45,80,0.12)', font: '500 11px Inter, sans-serif', letterSpacing: '0.04em', textTransform: 'uppercase', color: '#111', whiteSpace: 'nowrap', pointerEvents: 'none' },
+          label: 'Open project ' + (p + 1),
+          tab: first ? 0 : -1,
+          open: (e) => { if (Date.now() < this.shuffleUntil || (this.moved && e.detail)) return; const el = e && (e.currentTarget || (e.target && e.target.closest && e.target.closest('button'))); this.openProject(p, el); },
+          style: {
+            position: 'absolute', left: '50%', top: '50%', width: fw + 'px', height: fh + 'px',
+            margin: (-fh / 2) + 'px 0 0 ' + (-fw / 2) + 'px', padding: 0, borderRadius: '4px', border: 'none', boxShadow: 'none',
+            background: 'none', cursor: 'pointer',
+            transform: 'translate(' + (Math.cos(phi) * flat) + 'px,' + (Math.sin(phi) * flat) + 'px) scale(' + (k * sc) + ')',
+            zIndex: hovered ? 1800 : Math.round(1000 - a * 500),
+            opacity: Math.min(1, (LIMIT - a) * 5)
+          },
+          hasVideo: !shuffling && !!IMGS[p].video && a < (mobile ? 0.55 : 0.85), video: IMGS[p].prev || IMGS[p].video || '',
+          art: { position: 'absolute', inset: 0, borderRadius: '4px', overflow: 'hidden', background: bg(p), transform: hovered ? 'translateY(-5px) scale(1.025)' : 'translateY(0) scale(1)', opacity: dim ? 0.9 : 1, transition: 'transform 600ms cubic-bezier(.22,.61,.36,1), opacity 500ms ease' }
+        });
+      }
+    }
+    const n = open ?? 0;
+    const lead = IMGS.findIndex((m) => m.group === IMGS[n].group && m.lead);
+    const first = lead >= 0 ? lead : n, members = [first];
+    IMGS.forEach((m, i) => { if (i !== first && m.group === IMGS[n].group) members.push(i); });
+    const close = () => this.setState({ open: null, about: false });
+    return {
+      tiles, stageRef: this.stageRef, closeRef: this.closeRef, down: this.down,
+      isOpen: open !== null, isAbout: about === 'about', isContact: about === 'contact', close,
+      about: () => { this.focused = false; this.setState({ about: 'about' }); },
+      contact: () => { this.focused = false; this.setState({ about: 'contact' }); },
+      key: (e) => { if (e.key === 'Escape') close(); },
+      keyProject: (e) => { if (e.key === 'Escape') this.closeProject(); },
+      closeProject: this.closeProject, rootRef: this.rootRef,
+      hasFly: !!fly,
+      showMobileClose: mobile && phase === 'open',
+      mobileCloseStyle: { ...this.catStyle(false, true), position: 'absolute', top: '12px', right: '12px', zIndex: 10 },
+      leftStyle: mobile
+        ? { flex: '1 1 100%', minWidth: 0, width: '100%', display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '12px', padding: '64px 12px 12px', boxSizing: 'border-box', overflowX: 'auto', overflowY: 'hidden', scrollSnapType: 'x mandatory', scrollPaddingLeft: '12px', WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }
+        : { flex: '1 1 340px', maxHeight: '100%', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', padding: '12px', boxSizing: 'border-box' },
+      rightStyle: mobile
+        ? { flex: '1 1 100%', minHeight: 0, boxSizing: 'border-box', padding: '12px 20px 56px', display: 'flex', gap: '24px' }
+        : { flex: '1 1 340px', minHeight: '100%', boxSizing: 'border-box', padding: '24px', display: 'flex', gap: '24px' },
+      flyStyle: fly ? { position: 'absolute', left: fly.base.left + 'px', top: fly.base.top + 'px', width: fly.base.width + 'px', height: fly.base.height + 'px', transformOrigin: '0 0', transform: fly.scaled ? 'translate(' + (fly.small.left - fly.base.left) + 'px,' + (fly.small.top - fly.base.top) + 'px) scale(' + (fly.small.width / fly.base.width) + ')' : 'none', transition: fly.anim ? 'transform 700ms cubic-bezier(.32,.72,0,1)' : 'none', willChange: 'transform', borderRadius: 0, background: bg(n), zIndex: 5, pointerEvents: 'none' } : {},
+      pageStyle: { position: 'absolute', inset: 0, background: '#fff', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', overflowY: 'auto', opacity: pageOn ? 1 : 0, transition: 'opacity ' + (phase === 'closing' ? '450ms' : '600ms') + ' ease', pointerEvents: phase === 'open' ? 'auto' : 'none' },
+      cats: [['all', 'All'], ['creative', 'Creative Direction'], ['product', 'Product Design'], ['brand', 'Brand Strategy']].map(([k, label]) => ({
+        full: label, label: mobile ? ({ all: 'All', creative: 'Creative', product: 'Product', brand: 'Brand' })[k] : label, on: (k === 'all' && !filter) || filter === k, pick: () => this.setFilter(k),
+        style: this.catStyle((k === 'all' && !filter) || filter === k, mobile)
+      })),
+      title: IMGS[n].gtitle, desc: IMGS[n].desc, link: IMGS[n].link || '',
+      number: String(n + 1).padStart(2, '0'),
+      shots: members.map((p, k) => ({
+        ref: k === 0 ? this.shotRef : () => {}, vref: this.vidRef,
+        hasVideo: !!IMGS[p].video, video: IMGS[p].video || '',
+        label: '',
+        style: { flex: 'none', position: 'relative', overflow: 'hidden', opacity: phase === 'open' ? 1 : 0, borderRadius: 0, aspectRatio: IMGS[p].ratio, background: bg(p), width: mobile ? 'min(100%, ' + (IMGS[p].r * 62).toFixed(2) + 'vh)' : '100%', maxWidth: mobile ? 'none' : '900px', ...(mobile ? { flex: '0 0 auto', scrollSnapAlign: 'start' } : {}) }
+      })),
+      thumbs: (members.length < 2 ? [] : members).map((p, i) => {
+        return {
+          label: 'Show project ' + (p + 1),
+          pick: () => { this.tileRect = null; this.setState({ open: p }); },
+          style: { width: '44px', height: '44px', borderRadius: '12px', padding: 0, cursor: 'pointer', background: bg(p), border: i === 0 ? '1px solid #111' : '1px solid transparent' }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
